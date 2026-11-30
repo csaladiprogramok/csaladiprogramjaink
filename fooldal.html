@@ -316,6 +316,53 @@
             background: #0b2a4a;
             color: #fff;
         }
+        .kalendarium-2026 {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            margin: 14px auto 0;
+            padding: 16px 10px;
+            border: 1px solid #d4af37;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #123d2a, #062518);
+            color: #ffe6a3;
+            text-decoration: none;
+            text-align: center;
+            font-size: clamp(11px, 3.6vw, 14px);
+            font-weight: 600;
+            line-height: 1.35;
+        }
+
+        @media (max-width: 360px) {
+            .kalendarium-2026 { padding: 14px 8px; font-size: 11px; }
+        }
+
+        @media (min-width: 600px) and (max-width: 768px) {
+            .kalendarium-2026 { width: calc((100% - 20px) / 3 * 2 + 10px); }
+        }
+
+        @media (min-width: 769px) {
+            .kalendarium-2026 { width: 312px; padding: 18px 10px; font-size: 14px; }
+        }
+
+        .kalendarium-2026 {
+            animation: kalendarium-unnepi-feny 2.5s ease-in-out infinite;
+        }
+
+        @keyframes kalendarium-unnepi-feny {
+            0%, 100% {
+                box-shadow: 0 0 5px rgba(255, 215, 0, 0.35);
+            }
+            50% {
+                box-shadow: 0 0 18px rgba(255, 215, 0, 0.9), inset 0 0 12px rgba(255, 215, 0, 0.18);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .kalendarium-2026 { animation: none; }
+        }
+
     </style>
 
 </head>
@@ -357,6 +404,13 @@
             </div>
                         ------>
 
+                        
+                        <div class="slide" data-start="2026-11-30T00:00" data-end="2027-01-03T23:59">
+                <a href="https://csaladiprogramok.github.io/adventikalendarium/">
+                    <img src="csk26.jpg" alt="">
+                </a>
+            </div>
+
             <div class="slide" data-start="2026-08-01T00:00" data-end="2027-06-06T23:59">
                 <a href="https://csaladiprogramok.github.io/nyaralaskereso/" class="vakacio-link">
                     <img src="nyaralaskereso.jpg" alt="">
@@ -387,11 +441,6 @@
                 </a>
             </div>
             
-            <div class="slide" data-start="2026-08-01T00:00" data-end="2027-06-06T23:59">
-                <a href="https://csaladiprogramok.github.io/vakaciovagyo/" class="vakacio-link">
-                    <img src="celegyenesben.jpg" alt="">
-                </a>
-            </div>
             <div class="slide" data-start="2026-08-01T00:00" data-end="2026-08-31T23:59">
                 <a href="csaladinaptar.html">
                     <img src="augusztusiprogramok.jpg" alt="">
@@ -439,6 +488,8 @@
         <span class="dot"></span>
         --->
         </div>
+
+        <a class="kalendarium-2026" href="https://csaladiprogramok.github.io/adventikalendarium/">🎄 KALENDÁRIUM 2026 🎄</a>
 
         <div class="buttons">
             <a href="csaladinaptar.html" style="color: yellow;">NAPTÁRUNK</a>
