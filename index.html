@@ -815,58 +815,37 @@
     <img src="csk26_jav.jpg" alt="Figyelmeztetés">
 </div>
 
-    <!-- KÖZLEMÉNY -->
+    <!-- KÖZLEMÉNY – a data-lejarat mezőben állítható be az eltűnés ideje -->
     <div class="notice-bar">
         <div class="notice-text">
-            <!-----📢 KÖZLEMÉNY – A rendszerünk fejlesztés alatt áll, legkésőbb ma (01.01.) 23:59-től újra elérhető lesz! Köszönjük a megértést! 
-     📢 <span style="color: green;">KÖZLEMÉNY -</span> <i>A felhasználóélmény javítása érdekében az újévtől összeolvadt a CSALÁDI PROGRAMJAINK és a VAKÁCIÓVÁGYÓ rendszere! Egy kattintással elérhető mindkettő weboldalunk egyetlen egy PIN - kód segítségével. <span style="color: blue;"> A belépési PIN - kód mindenkinek a saját születési éve!</span> A korábbi bejelentkezési módszerek megszűntek!</i></div>
-------->
-            <!-------
-            <span style="color: blue; background-color: yellow;"> |📢🔑 <span style="color: red;">KÖZLEMÉNY -</span> A
-                JELSZÓ A SAJÁT SZÜLETÉSI ÉVED! 📢🔑|</span> 
-               ------->
-
-            <!------PROMRAMNAPTÁR 2026------->
-            <span style="color: red;">|</span><span style="color: blue"> CSALÁDI <span
-                    style="color:blue">PROGRAMJAINK</span></span><span style="color: red;"> | </span>
-
-            &nbsp;
-
-            <span>🎭🎭</span>
-            &nbsp;
-
-            <!-------2026. JÚNIUS 
-            <span style="color: red;">| 2026. JÚNIUS -</span> <span style="color: blue;">BÉRMÁLKOZÁS, BANKETT, BALLAGÁS |</span>
-            &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
----->
-            <!-----
-            <!---------2026. JÚLIUS
-            <span style="color: red;">| 2026. JÚLIUS -</span> <span style="color: blue;">NYARALÁS 1.0 |</span>
------>
-          
-
-            <!---------2026. AUGUSZTUS 
-            <span style="color: red;">| 2026. SZEPTEMBER -</span> <span style="color: blue;">ARTÚR NAPOK |</span>
-
-            &nbsp;&nbsp;&nbsp;
-
-            &nbsp;&nbsp;&nbsp;
-            <span>🎭🎭</span>
-            --->
-
-            <!---------2026. AUGUSZTUS 
-            <span style="color: red;">| HAMAROSAN ÚJ PROGRAMOK VÁRNAK RÁNK! :) |</span>
-            --->
-<span style="color: red;">| 2027. JANUÁR -</span> <span style="color: blue;"> ELISABETH - ERKEL |</span>
-            &nbsp;&nbsp;
-             <span>🎭🎭</span>
-             &nbsp;&nbsp;
-<span style="color: red;">| 2027. MÁRCIUS -</span> <span style="color: blue;"> APÁCA SHOW - ERKEL |</span>
-            &nbsp;&nbsp;&nbsp;
-            <span>🎭🎭</span>
-
+            <span style="color: red;">|</span><span style="color: blue"> CSALÁDI PROGRAMJAINK</span><span style="color: red;"> | </span>
+            <span class="idozitett-program" data-lejarat="2027-01-30T23:59:00+01:00">
+                &nbsp; 🎭🎭 &nbsp; <span style="color: red;">| 2027. JANUÁR -</span> <span style="color: blue;">ELISABETH - ERKEL |</span>
+            </span>
+            <span class="idozitett-program" data-lejarat="2027-03-28T23:59:00+01:00">
+                &nbsp; 🎭🎭 &nbsp; <span style="color: red;">| 2027. MÁRCIUS -</span> <span style="color: blue;">APÁCA SHOW - ERKEL |</span>
+            </span>
+            &nbsp; 🎭🎭
         </div>
     </div>
+    <script>
+        // Formátum: ÉÉÉÉ-HH-NNTÓÓ:PP:MM+01:00 (téli), +02:00 (nyári idő).
+        // Üres data-lejarat esetén a program nem tűnik el automatikusan.
+        (() => {
+            const programok = document.querySelectorAll('.idozitett-program');
+            function ellenorizLejarat() {
+                const most = Date.now();
+                programok.forEach(program => {
+                    const lejarat = Date.parse(program.dataset.lejarat);
+                    program.hidden = Number.isFinite(lejarat) && most >= lejarat;
+                });
+            }
+            ellenorizLejarat();
+            setInterval(ellenorizLejarat, 1000);
+            document.addEventListener('visibilitychange', ellenorizLejarat);
+            window.addEventListener('pageshow', ellenorizLejarat);
+        })();
+    </script>
     <!---
     <a href="kiemeltajanlat.html">
     <div class="notice-bar2">
