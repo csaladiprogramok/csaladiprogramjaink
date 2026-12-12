@@ -360,6 +360,75 @@
     margin-top: 0;
 }
 
+
+        /* Ikonos menü – a főoldal stílusában */
+        .segitseg-linkek {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 40px 20px;
+            max-width: 340px;
+            margin: 20px auto;
+            align-items: start;
+        }
+        .segitseg-linkek a {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 9px;
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            text-align: center;
+        }
+        .menu-ikon {
+            display: grid;
+            place-items: center;
+            width: 76px;
+            aspect-ratio: 1;
+            max-width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #244660;
+            border-radius: 18px;
+            background: #14334e;
+            transition: transform .2s, background .2s;
+        }
+        .menu-ikon svg { width: 44%; height: 44%; }
+        .segitseg-linkek a:hover .menu-ikon { transform: scale(1.05); background: #1b4260; }
+        .segitseg-linkek a:focus-visible { outline: 2px solid white; outline-offset: 5px; border-radius: 18px; }
+        @media (max-width: 768px) {
+            .segitseg-linkek { grid-template-columns: minmax(0, 1fr); gap: 40px; max-width: 340px; }
+            .menu-ikon { width: clamp(72px, 23vw, 100px); }
+        }
+
+        /* Teljes képernyőhöz igazodó ikonos menü */
+        body { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; }
+        .tartalom { flex: 0 0 auto; box-sizing: border-box; width: 100%; padding: 12px 20px 8px; }
+        .tartalom h1 { margin: 8px 0; }
+        .oldal-keret { flex: 1 0 auto; display: flex; width: 100%; max-width: 1000px; box-sizing: border-box; margin: 0 auto; padding: 12px 20px 24px; }
+        .segitseg-linkek { flex: 1; width: 100%; max-width: none; margin: 0; grid-template-rows: repeat(2, minmax(min-content, 1fr)); gap: 24px 40px; align-items: center; }
+        .segitseg-linkek a { font-size: clamp(16px, 2.2vw, 23px); gap: 10px; }
+        .menu-ikon { width: min(100%, 30vw, 30vh); width: min(100%, 30vw, 30dvh); border-radius: 22%; }
+        .menu-ikon svg { width: 55%; height: 55%; }
+        @media (max-width: 768px) {
+            .tartalom { padding: 8px 20px 4px; }
+            .tartalom h1 { font-size: 28px; margin: 6px 0; }
+            .oldal-keret { padding: 8px 16px 14px; }
+            .segitseg-linkek { grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(4, minmax(min-content, 1fr)); gap: 10px; }
+            .segitseg-linkek a { font-size: clamp(13px, 2.1dvh, 19px); gap: 5px; }
+            .menu-ikon { width: clamp(52px, calc((100vh - 200px) / 4), 220px); width: clamp(52px, calc((100dvh - 200px) / 4), 220px); max-width: 75vw; }
+        }
+
+        /* Mobil: a teljes látható képernyő kitöltése */
+        @media (max-width: 768px) {
+            body { height: 100vh; height: 100dvh; min-height: 340px; }
+            .oldal-keret { flex: 1 1 0; min-height: 0; padding: 4px 12px 10px; }
+            .segitseg-linkek { min-height: 0; grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+            .segitseg-linkek a { min-height: 0; height: 100%; justify-content: center; gap: 4px; container-type: size; }
+            .menu-ikon { flex: 0 0 auto; width: min(76vw, calc((100dvh - 160px) / 4)); width: min(76vw, calc(100cqh - 25px)); max-width: none; }
+            .menu-ikon svg { width: 65%; height: 65%; }
+            .segitseg-linkek a > span:last-child { line-height: 1.15; }
+        }
     </style>
 </head>
 
@@ -376,19 +445,24 @@
 
         <div class="segitseg-linkek">
 
-    </a>
-        <a href="hirek.html">
-        <img src="hireink.png" alt="Kapcsolat">
-    </a>
+                        <a href="ilyenvolt.html">
+                <span class="menu-ikon" style="color:#f5b38a"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="2"/><path d="m3 17 6-6 4 4 3-3 5 5"/></svg></span>
+                <span>ILYEN VOLT...</span>
+            </a>
+            <a href="hirek.html">
+                <span class="menu-ikon" style="color:#79baff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h5"/></svg></span>
+                <span>HÍREINK</span>
+            </a>
+            <a href="jatekaink.html">
+                <span class="menu-ikon" style="color:#c4a4ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12c2 0 3 2 4 7l.3 2c.4 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.4 1-4-2l.3-2C3 10 4 8 6 8Z M6 12v4m-2-2h4m8-1h.01m3 2h.01"/></svg></span>
+                <span>JÁTÉKAINK</span>
+            </a>
+            <a href="kapcsolatfooldal.html">
+                <span class="menu-ikon" style="color:#81d6cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
+                <span>KAPCSOLAT</span>
+            </a>
 
-    <a href="jatekaink.html">
-        <img src="jatekaink.png" alt="Játékaink">
-    </a>
-        <a href="kapcsolatfooldal.html">
-        <img src="kapcsolat.png" alt="Kapcsolat">
-    </a>
-
-</div>
+        </div>
 
 </div>
 
