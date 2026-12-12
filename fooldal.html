@@ -137,94 +137,63 @@
    GOMBOK – MOBIL / TABLET (GRID)
    ====================== */
         .buttons {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 18px 10px;
             width: 100%;
-            margin-top: 14px;
+            max-width: 360px;
+            margin: 14px auto 0;
+            container-type: inline-size;
         }
-
-        .buttons a {
-            background-color: #0b2a4a;
+        .buttons .menu-item {
+            flex: 0 0 calc((100% - 20px) / 3);
+            min-width: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
             color: white;
             text-decoration: none;
-
+            text-align: center;
+            font-weight: 600;
+        }
+        .menu-icon {
+            width: min(100%, 76px);
+            aspect-ratio: 1;
+            display: grid;
+            place-items: center;
+            background: #14334e;
+            border: 1px solid #244660;
+            border-radius: 14px;
+        }
+        .menu-icon svg { width: 43%; height: 43%; }
+        .menu-label {
+            white-space: nowrap;
+            font-size: clamp(6px, 2.65cqw, 12px);
+            letter-spacing: -0.2px;
+        }
+        .buttons .logout {
+            flex: 0 0 100%;
+            border-top: 1px solid #304555;
+            margin-top: 8px;
+            padding: 24px 0;
             display: flex;
             align-items: center;
             justify-content: center;
-
-            padding: 16px 10px;
-            border-radius: 14px;
-
-            font-size: clamp(11px, 3.6vw, 14px);
-            font-weight: 600;
-            text-align: center;
-            line-height: 1.35;
+            gap: 10px;
+            color: #df8589;
+            text-decoration: none;
+            font-size: 16px;
         }
-
-        /* Speciális gombszínek */
-        .buttons a:nth-last-child(2) {
-            background-color: #ffd400;
-            color: #003366;
-        }
-
-        .buttons a:last-child {
-            background-color: #c62828;
-            color: white;
-        }
-
-        /* ======================
-   📱 EXTRA KICSI MOBIL
-   ====================== */
-        @media (max-width: 360px) {
-            .buttons a {
-                padding: 14px 8px;
-                font-size: 11px;
-            }
-        }
-
-        /* ======================
-   📱📱 TABLET
-   ====================== */
-        @media (min-width: 600px) and (max-width: 768px) {
-            .buttons {
-                grid-template-columns: repeat(3, 1fr);
-            }
-        }
-
-        /* ======================
-   💻 LAPTOP – FLEXBOX (ALSÓ SOR KÖZÉPEN!)
-   ====================== */
+        .logout svg { width: 22px; height: 22px; }
+        .buttons a:focus-visible { outline: 2px solid #ffe6a3; outline-offset: 4px; }
         @media (min-width: 769px) {
-
-            .wrapper {
-                max-width: 1200px;
-                margin: 0 auto;
-            }
-
-            .slider {
-                max-width: 800px;
-                border-radius: 16px;
-            }
-
-            /* 🔥 EZ A MEGOLDÁS */
-            .buttons {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: center;
-                /* 👉 UTOLSÓ SOR IS KÖZÉPEN */
-                gap: 12px;
-
-                max-width: 1000px;
-                margin: 14px auto 0;
-            }
-
-            .buttons a {
-                width: 150px;
-                /* fix szélesség */
-                padding: 18px 10px;
-                font-size: 14px;
-            }
+            .wrapper { max-width: 1200px; margin: 0 auto; }
+            .slider { max-width: 800px; border-radius: 16px; }
+            .buttons { max-width: 800px; gap: 18px 10px; }
+            .buttons .menu-item { flex: 0 0 calc((100% - 50px) / 6); }
+            .menu-icon { width: min(100%, 88px); }
         }
 
         /* ======================
@@ -363,6 +332,81 @@
             .kalendarium-2026 { animation: none; }
         }
 
+        /* Képernyőhöz igazított megjelenés – a galéria méretezése elsődleges. */
+        .wrapper { min-height: 100svh; }
+        .wrapper > * { flex-shrink: 0; }
+        .buttons { max-width: 100%; gap: 10px; margin-top: 12px; }
+        .buttons .menu-item { gap: 6px; }
+        .menu-icon { width: min(100%, 112px); }
+        .menu-label { font-size: clamp(10px, 3cqw, 14px); }
+        .buttons .logout { margin-top: 4px; padding: 12px 0; }
+        .slider { width: 100%; }
+        .slide img { width: 100%; height: auto; max-width: 100%; max-height: var(--gallery-height, 100svh); margin: 0 auto; object-fit: contain; }
+        @media (min-width: 769px) {
+            .slider { max-width: 1200px; }
+            .buttons { max-width: 1000px; gap: 6px 10px; margin-top: 8px; }
+            .menu-icon { width: min(100%, clamp(52px, 8vh, 68px)); }
+            .menu-label { font-size: clamp(11px, 1.5cqw, 15px); }
+        }
+        @media (max-width: 768px) {
+            .menu-icon { width: min(100%, clamp(54px, min(19vw, 11vh), 92px)); }
+            .buttons { margin-top: auto; padding-top: 6px; gap: 6px 10px; }
+        }
+        /* Kompakt kalendarium gomb minden kijelzon. */
+        .kalendarium-2026 { padding: 10px 10px; margin-top: 7px; border-radius: 10px; }
+        @media (max-width: 768px) {
+            .kalendarium-2026 { width: 100%; }
+            .wrapper { min-height: 100svh; min-height: 100dvh; }
+            .buttons { margin-top: auto; }
+        }
+
+
+        /* Lekerekített képek, a mobil kijelző szabad terének kihasználása. */
+        .slide img {
+            width: auto;
+            height: auto;
+            max-width: 100%;
+            max-height: var(--gallery-height, 100svh);
+            border-radius: 18px;
+            object-fit: contain;
+        }
+        .slider { border-radius: 18px; }
+        @media (max-width: 768px) {
+            .wrapper { min-height: 100dvh; justify-content: space-between; }
+            .slider { width: 100%; }
+            .slide img { width: 100%; height: auto; }
+            .buttons { margin-top: 6px; padding-top: 0; gap: 10px; }
+            .menu-icon { width: min(100%, clamp(56px, 13dvh, 124px)); }
+            .menu-label { font-size: clamp(9px, 3cqw, 14px); }
+            .buttons .logout { margin-top: 4px; padding: 10px 0; }
+        }
+        /* A fejléc, a kiemelt kép és a pontok közvetlenül egymás alatt. */
+        .wrapper { justify-content: flex-start; }
+        .slider { margin-top: 0; margin-bottom: 0; }
+        .dots { margin: 0; }
+        @media (max-width: 768px) {
+            .buttons { margin-top: auto; margin-bottom: 0; }
+        }
+
+        /* Mobil: a fennmaradó hely egyenletes elosztása az ikonmenüben. */
+        @media (max-width: 768px) {
+            .buttons {
+                display: grid;
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                grid-template-rows: 1fr auto auto 1fr auto;
+                flex: 1 0 auto;
+                width: 100%;
+                margin: 0 auto;
+                padding-top: 8px;
+                gap: 30px clamp(8px, 3vw, 22px);
+                align-items: center;
+                justify-items: center;
+            }
+            .buttons .menu-item { width: 100%; align-self: center; grid-row: 2; }
+            .buttons .menu-item:nth-child(n+4) { grid-row: 3; }
+            .buttons .logout { grid-column: 1 / -1; grid-row: 5; width: 100%; align-self: end; margin-top: 0; }
+            .menu-icon { width: min(100%, clamp(48px, 12dvh, 124px)); }
+        }
     </style>
 
 </head>
@@ -511,21 +555,19 @@
         --->
         </div>
 
-        <a class="kalendarium-2026" href="https://csaladiprogramok.github.io/adventikalendarium/">🎄 KALENDÁRIUM 2026 🎄</a>
 
         <div class="buttons">
-            <a href="csaladinaptar.html" style="color: yellow;">NAPTÁRUNK</a>
-            <a href="programjaink.html" style="color: yellow;">PROGRAMJAINK</a>
-            <a href="programajanlok.html">AJÁNLÓK</a>
-            <a href="egyebek.html">EGYEBEK</a>
-            <a href="ilyenvolt.html">ILYEN VOLT...</a>
-            <a href="https://csaladiprogramok.github.io/eldujra/">ÉLD ÚJRA</a>
+            <a class="menu-item" href="csaladinaptar.html"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#79baff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M8 14h2m4 0h2m-8 3h2"/></svg></span><span class="menu-label">NAPTÁRUNK</span></a>
+            <a class="menu-item" href="programjaink.html"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f5d477" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h18v5a2 2 0 0 0 0 4v5H3v-5a2 2 0 0 0 0-4zM15 5v3m0 3v2m0 3v3"/></svg></span><span class="menu-label">PROGRAMJAINK</span></a>
+            <a class="menu-item" href="programajanlok.html"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#c4a4ff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3 6 7 1-5 5 1 7-6-3-6 3 1-7-5-5 7-1z"/></svg></span><span class="menu-label">AJÁNLÓK</span></a>
+            <a class="menu-item" href="egyebek.html"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#81d6cb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></span><span class="menu-label">EGYEBEK</span></a>
+            <a class="menu-item" href="https://csaladiprogramok.github.io/eldujra/"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#f19dbb" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span class="menu-label">ÉLD ÚJRA</span></a>
             <!---
             <a href="jegyeink.html"><span style="color: yellow;">JEGYEINK</span></a>
             <a href="bakancslistánk.html">BAKANCSLISTA</a>
             ---->
-            <a href="https://csaladiprogramok.github.io/vakaciovagyo/">VAKÁCIÓVÁGYÓ</a>
-            <a href="index.html">KIJELENTKEZÉS</a>
+            <a class="menu-item" href="https://csaladiprogramok.github.io/vakaciovagyo/"><span class="menu-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#ffdc57" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22c3-8 3-12 0-17M12 5C5 0 2 7 2 7c5-3 8-2 10-2Zm0 0c7-5 10 2 10 2-5-3-8-2-10-2ZM12 5c-8 0-8 8-8 8 3-5 6-7 8-8Zm0 0c8 0 8 8 8 8-3-5-6-7-8-8Z"/></svg></span><span class="menu-label">VAKÁCIÓVÁGYÓ</span></a>
+            <a class="logout" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3H4v18h6M10 12h12m-5-5 5 5-5 5"/></svg><span>Kijelentkezés</span></a>
         </div>
 
     </div>
@@ -645,6 +687,51 @@
             }
 
         };
+        // Kizárólag a galéria vizuális méretezése; a slider működése változatlan.
+        (() => {
+            const wrapper = document.querySelector('.wrapper');
+            const gallery = document.querySelector('.slider');
+            let pending = false;
+            function fit() {
+                pending = false;
+                const height = Math.min(window.innerHeight, window.visualViewport?.height || window.innerHeight);
+                const style = getComputedStyle(wrapper);
+                let occupied = parseFloat(style.paddingTop) + parseFloat(style.paddingBottom);
+                for (const child of wrapper.children) {
+                    if (child === gallery) continue;
+                    const css = getComputedStyle(child);
+                    if (child.classList.contains('buttons') && !matchMedia('(min-width: 769px)').matches) {
+                        const items = [...child.querySelectorAll('.menu-item')];
+                        const rowHeight = Math.max(...items.slice(0, 3).map(item => item.getBoundingClientRect().height), 0)
+                            + Math.max(...items.slice(3, 6).map(item => item.getBoundingClientRect().height), 0);
+                        occupied += rowHeight + child.querySelector('.logout').getBoundingClientRect().height
+                            + 4 * (parseFloat(css.rowGap) || 0) + (parseFloat(css.paddingTop) || 0)
+                            + (parseFloat(css.paddingBottom) || 0);
+                    } else {
+                        occupied += child.getBoundingClientRect().height;
+                    }
+                    // Az automatikus margó szabad helyet tölt ki, nem kötelező helyigény.
+                    if (child.classList.contains('buttons') && !matchMedia('(min-width: 769px)').matches) {
+                        occupied += parseFloat(css.marginBottom) || 0;
+                    } else {
+                        occupied += (parseFloat(css.marginTop) || 0) + (parseFloat(css.marginBottom) || 0);
+                    }
+                }
+                const limit = Math.max(48, Math.floor(height - occupied - 2));
+                const value = limit + 'px';
+                if (gallery.style.getPropertyValue('--gallery-height') !== value) gallery.style.setProperty('--gallery-height', value);
+            }
+            function schedule() { if (!pending) { pending = true; requestAnimationFrame(fit); } }
+            window.addEventListener('resize', schedule);
+            window.addEventListener('load', schedule);
+            window.visualViewport?.addEventListener('resize', schedule);
+            document.fonts?.ready.then(schedule);
+            if (window.ResizeObserver) {
+                const observer = new ResizeObserver(schedule);
+                ['.header', '.dots', '.buttons'].forEach(selector => observer.observe(document.querySelector(selector)));
+            }
+            schedule();
+        })();
     </script>
 
 </body>
