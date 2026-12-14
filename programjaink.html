@@ -446,6 +446,11 @@
     /* List view: gold divider between visible month groups. */
 .container:not(.carousel-view) .month-group { margin-bottom:0; }
 .container:not(.carousel-view) .month-group:has(~ .month-group:not([style*="display: none"])) { border-bottom:1px solid var(--gold); padding-bottom:22px; margin-bottom:22px; }
+
+        /* Szereposztás: href nélkül inaktív, egyébként normál link. */
+        .program-modal .cast-link:not([href]) { position:relative; display:block; padding-right:32px; padding-bottom:40px; color:#8494a2; pointer-events:none; cursor:default; }
+        .program-modal .cast-link:not([href])::before { content:'Még nem elérhető'; display:block; position:absolute; left:0; bottom:17px; font-weight:400; }
+        .program-modal .cast-link:not([href])::after { content:''; position:absolute; right:3px; top:50%; transform:translateY(-50%); width:17px; height:17px; border:1.5px solid currentColor; border-radius:50%; background:linear-gradient(currentColor,currentColor) center 3px/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) calc(50% + 2px) center/5px 1.5px no-repeat; }
 </style>
 <style>
 /* Csak a programlista: a modal stilusai valtozatlanok. */
@@ -612,6 +617,7 @@
                     <br> <br>
                     
                 <a href="https://erkelszinhaz.hu/eloadas/elisabeth/" class="card-button">RÉSZLETEK</a>  <br> <br>
+                <a class="card-button cast-link">SZEREPOSZTÁS</a>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -653,6 +659,7 @@ A Touchstone Pictures „Apáca show” című, Joseph Howard által írt mozifi
                     <br> <br>
                     
                 <a href="https://erkelszinhaz.hu/eloadas/apaca-show/" class="card-button">RÉSZLETEK</a>  <br> <br>
+                <a class="card-button cast-link">SZEREPOSZTÁS</a>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -693,6 +700,7 @@ A Touchstone Pictures „Apáca show” című, Joseph Howard által írt mozifi
                     <br> <br>
                     
                 <a href="https://erkelszinhaz.hu/eloadas/wicked/" class="card-button">RÉSZLETEK</a>  <br> <br>
+                <a class="card-button cast-link">SZEREPOSZTÁS</a>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -933,10 +941,6 @@ document.addEventListener("DOMContentLoaded", function () {
         content.querySelectorAll("a.card-button, a.no-ticket").forEach(function (link) {
             if (link.textContent.trim().toUpperCase() === "RÉSZLETEK") link.textContent = "RÉSZLETEK";
         });
-        const cast = document.createElement("div");
-        cast.className = "cast-unavailable";
-        cast.innerHTML = "<strong>SZEREPOSZTÁS</strong>Még nem elérhető";
-        content.appendChild(cast);
         button.addEventListener("click", function () { modal.showModal(); modal.scrollTop = 0; });
         close.addEventListener("click", function () { modal.close(); });
         modal.addEventListener("click", function (event) {
