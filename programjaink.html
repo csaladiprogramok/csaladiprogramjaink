@@ -486,6 +486,45 @@
  .container.carousel-view .program-dots { margin:0 auto; }
  .container.carousel-view .program-dots button { height:24px; }
 }
+
+/* A főcím szélességéhez igazított két vezérlő. */
+.container > .program-header-actions { display:flex; justify-content:space-between; align-items:stretch; gap:6px; width:var(--program-title-width, 260px); max-width:100%; margin:0 auto; }
+.container > .program-header-actions > .small-red-link { display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-width:0; width:auto; margin:0; padding:6px 5px; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--gold); font:600 10px Arial,Helvetica,sans-serif; text-align:center; cursor:pointer; }
+.container > .program-header-actions > .small-red-link:hover, #programListToggle[aria-pressed=true] { color:var(--ink); background:rgba(255,255,255,.08); }
+
+/* Egységes programlista-méretek és időjelzők. */
+.container .program-dots button { width:42px; max-width:100%; position:relative; }
+.container .program-dots button::after { width:34px; max-width:100%; height:5px; border-radius:8px; background:#526579; }
+.container .program-dots button[aria-current=true]::after { width:34px; height:5px; background:linear-gradient(to right,var(--gold) var(--slide-progress,0%),#526579 var(--slide-progress,0%)); }
+.container .program-dots { flex-wrap:wrap; }
+.container .card { padding-bottom:12px; }
+.container .card > .program-open { margin:5px auto 0; padding:8px 24px; }
+.container .month-title { padding:5px 0; }
+@media (min-width:769px) {
+ body:has(.container):not(:has(.program-modal[open])) { padding:8px 20px; }
+ .container > h1 { margin:2px 0 5px; }
+ .container > .filter-box { margin:5px 0; }
+ .container > .filter-box select { padding:5px 20px 5px 0; }
+ .container .month-title { font-size:clamp(17px,3.5vh,24px); }
+ .container .card > img { width:100%; height:auto; max-height:max(40px,calc(100dvh - 275px)); object-fit:contain; }
+}
+@media (max-width:768px) {
+ .container .card > img { width:100%; height:auto; }
+}
+/* Compact spacing in list view only. */
+.container:not(.carousel-view) .month-group { margin:0 0 22px; }
+.container:not(.carousel-view) .card { margin-top:0; margin-bottom:16px; padding-bottom:8px; }
+.container:not(.carousel-view) .card:last-child { margin-bottom:0; }
+/* Larger month heading and compact separation from the image. */
+.container .month-title { font-size:clamp(26px,4.5vh,32px); line-height:1.15; padding:5px 0 15px; }
+.container.carousel-view .month-title { font-size:clamp(26px,4.5vh,32px); line-height:1.15; padding:5px 0 15px; }
+@media (min-width:769px) {
+ .container .card > img { max-height:max(40px,calc(100dvh - 300px)); }
+ .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 300px)); }
+}
+@media (max-width:768px) {
+ .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 330px)); }
+}
 </style>
 </head>
 
@@ -506,8 +545,10 @@
         </footer>
          <br>
          -->
-        <a href="https://forms.gle/pnj4GySudhYXVaZB9" class="small-red-link" style="text-align: center;">+ Új program
-            felvétele</a>
+        <div class="program-header-actions">
+            <a href="https://forms.gle/pnj4GySudhYXVaZB9" class="small-red-link">+ ÚJ PROGRAM FELVÉTELE</a>
+            <button type="button" id="programListToggle" class="small-red-link" aria-pressed="false">LISTANÉZET</button>
+        </div>
 
 
 
@@ -1442,9 +1483,13 @@ document.addEventListener("DOMContentLoaded", function () {
 document.addEventListener('DOMContentLoaded', function () {
  const container=document.querySelector('.container');
  const filter=document.getElementById('monthFilter');
- const listOption=new Option("LISTANÉZET", "list");
- filter.prepend(listOption);
- const view={get value(){return filter.value=== "list" ? "list" : "carousel";}};
+ const listToggle=document.getElementById('programListToggle');
+ const title=container.querySelector('h1');
+ const titleRange=document.createRange(); titleRange.selectNodeContents(title);
+ function sizeHeaderActions(){container.style.setProperty('--program-title-width',titleRange.getBoundingClientRect().width+'px');}
+ sizeHeaderActions(); window.addEventListener('resize',sizeHeaderActions);
+ let listMode=false;
+ const view={get value(){return listMode ? "list" : "carousel";}};
  const dots=document.createElement('div'); dots.className='program-dots'; dots.setAttribute('aria-label','Programok lapozása');
  const cards=Array.from(container.querySelectorAll('.card'));
  const groups=Array.from(container.querySelectorAll('.month-group'));
@@ -1467,12 +1512,29 @@ document.addEventListener('DOMContentLoaded', function () {
    chosen.after(dots);
    active.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}. program`);b.setAttribute('aria-current',String(i===index));b.onclick=()=>{index=i;render();restart();};dots.appendChild(b);});
  }
- function restart(){clearInterval(timer);timer=setInterval(()=>{if(view.value!=='carousel'||document.querySelector('.program-modal[open]')||document.hidden)return;index++;render();},5000);}
+ let elapsed=0, lastTick=0;
+ function restart(){
+   clearInterval(timer); elapsed=0; lastTick=performance.now();
+   dots.style.setProperty('--slide-progress','0%');
+   timer=setInterval(()=>{
+     const now=performance.now(), delta=now-lastTick; lastTick=now;
+     if(view.value!=='carousel'||document.querySelector('.program-modal[open]')||document.hidden||dots.hidden)return;
+     elapsed+=delta;
+     if(elapsed>=5000){elapsed=0;index++;render();}
+     dots.style.setProperty('--slide-progress',Math.min(100,elapsed/50)+'%');
+   },40);
+ }
+ function setListMode(value){
+   listMode=value;
+   listToggle.setAttribute('aria-pressed',String(value));
+   listToggle.textContent=value?'LAPOZHATÓ NÉZET':'LISTANÉZET';
+ }
+ listToggle.addEventListener('click',()=>{
+   setListMode(!listMode);
+   filter.value='all';
+   filter.dispatchEvent(new Event('change'));
+ });
  filter.addEventListener('change',()=>{
-   if(filter.value==='list'){
-     groups.forEach(g=>{g.style.display=g.classList.contains('empty-month')?'none':'block';});
-     document.getElementById('noResults').style.display='none';
-   }
    index=0;render();restart();
  });
  function followProgramHash(){
@@ -1480,14 +1542,13 @@ document.addEventListener('DOMContentLoaded', function () {
    if(!id) return;
    const target=cards.find(c=>c.id===id);
    if(!target || target.style.display==='none') return;
+   setListMode(false);
    filter.value='all';
    filter.dispatchEvent(new Event('change'));
    const active=cards.filter(eligible);
    const targetIndex=active.indexOf(target);
    if(targetIndex<0) return;
    index=targetIndex; render(); restart();
-   const modal=target.querySelector('.program-modal');
-   if(modal && !modal.open) target.querySelector('.program-open').click();
  }
  render();restart();
  followProgramHash();
