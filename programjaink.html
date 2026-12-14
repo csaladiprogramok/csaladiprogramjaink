@@ -1022,13 +1022,11 @@ document.addEventListener('DOMContentLoaded', function () {
    if(!id) return;
    const target=cards.find(c=>c.id===id);
    if(!target || target.style.display==='none') return;
-   setListMode(false);
+   setListMode(true);
    filter.value='all';
    filter.dispatchEvent(new Event('change'));
-   const active=cards.filter(eligible);
-   const targetIndex=active.indexOf(target);
-   if(targetIndex<0) return;
-   index=targetIndex; render(); restart();
+   if(!eligible(target)) return;
+   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
  }
  setListMode(true);
  render();restart();
