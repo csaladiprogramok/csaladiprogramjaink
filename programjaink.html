@@ -360,7 +360,133 @@
             font-family: Georgia, 'Times New Roman', serif;
             letter-spacing: 1.5px;
         }
+        /* Kártyamentes, sötét editorial megjelenés – kizárólag CSS */
+        :root { color-scheme: dark; --surface:#12191f; --ink:#f5f5f5; --muted:#aebbc2; --gold:#ddc58a; --line:#35434a; }
+        body { background:var(--surface); color:var(--ink); padding:24px 20px 40px; }
+        .container { max-width:620px; }
+        h1 { font-size:clamp(24px,6vw,32px); letter-spacing:.06em; margin:18px 0 24px; }
+        .month-title { text-align:left; color:var(--gold); font-size:14px; letter-spacing:.16em; font-weight:600; padding:16px 0 10px; border-bottom:1px solid var(--line); }
+        .month-title + br { display:none; }
+        .month-group { margin:0 0 36px; }
+        .card { background:transparent; border-radius:0; box-shadow:none; overflow:visible; margin:0 0 32px; border-bottom:1px solid var(--line); padding-bottom:24px; }
+        .card > img { width:100%; height:auto; border-radius:0; margin:0; -webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%); mask-image:linear-gradient(to bottom,#000 0%,#000 76%,transparent 100%); }
+        .card-content { padding:12px 0 0; color:var(--ink); text-align:left; line-height:1.65; }
+        .card-content > br { display:none; }
+        .card-title { font-size:clamp(25px,6vw,36px); font-weight:700; color:var(--ink); line-height:1.18; letter-spacing:-.025em; margin:20px 0 12px; text-align:left !important; }
+        .card-location { color:var(--muted); font-size:16px; font-style:normal; line-height:1.7; margin:0 0 18px; text-align:left !important; overflow-wrap:anywhere; }
+        .card-title + .card-location { color:var(--ink); font-size:17px; margin-bottom:22px; }
+        .card-title + .card-location::before { content:''; display:inline-block; width:15px; height:15px; margin-right:9px; vertical-align:-1px; border:2px solid var(--muted); border-radius:50% 50% 50% 0; transform:rotate(-45deg) scale(.8); }
+        .event-soon { color:var(--ink); text-align:left; font-size:17px; animation:none; line-height:1.5; margin:16px 0 0; }
+        .event-soon br { display:none; }
+        .event-soon::before { content:'▦'; color:var(--muted); margin-right:9px; }
+        .countdown { background:transparent; border:0; border-top:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0; box-shadow:none; padding:20px 0; margin:12px 0 20px; flex-wrap:wrap; }
+        .countdown::before { content:'A PROGRAMIG HÁTRAVAN'; flex:0 0 100%; text-align:center; color:var(--muted); font-size:12px; letter-spacing:.08em; margin-bottom:12px; }
+        .countdown:has(> span)::before { display:none; }
+        .countdown .time-box { border:0; }
+        .countdown .number { color:var(--gold); font-family:Arial,Helvetica,sans-serif; font-size:clamp(28px,8vw,40px); line-height:1.2; text-shadow:none; font-variant-numeric:tabular-nums; }
+        .countdown .label { color:var(--gold); font-family:Arial,Helvetica,sans-serif; font-size:12px; letter-spacing:.08em; }
+        .card-button,.no-ticket { display:flex; align-items:center; justify-content:space-between; width:100%; background:transparent; color:var(--ink); border-radius:0; border-top:1px solid var(--line); padding:17px 0; font-size:15px; letter-spacing:.025em; text-decoration:none; }
+        .card-button::after,.no-ticket::after { content:'›'; font-size:24px; font-weight:400; line-height:1; }
+        .no-ticket { color:var(--muted); }
+        .card-button:hover,.no-ticket:hover { background:transparent; color:var(--gold); }
+        .small-red-link { background:transparent; color:var(--gold); border:0; border-bottom:1px solid var(--line); border-radius:0; padding:12px 0; font-size:14px; }
+        .small-red-link:hover { background:transparent; color:var(--ink); }
+        .filter-box { margin:24px 0 30px; align-items:stretch; }
+        .filter-box label { color:var(--muted) !important; text-align:left; }
+        .filter-box select { color:var(--ink); border:0; border-bottom:1px solid var(--line); border-radius:0; padding:12px 28px 12px 0; text-align:left; appearance:auto; width:100%; background:var(--surface); }
+        .filter-box select:hover,.filter-box select:focus { background:var(--surface); border-color:var(--gold); }
+        .filter-box select option { background:var(--surface); color:var(--ink); }
+        .close-btn { color:var(--ink); }
+        a:focus-visible,select:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+        @media(max-width:480px) { body { padding:20px 18px 32px; } .card-content { padding-top:6px; } }
+        /* Összecsukható programrészletek */
+        .program-details > summary { list-style:none; cursor:pointer; display:flex; align-items:center; justify-content:space-between; border-top:1px solid var(--line); padding:17px 0; font-size:15px; font-weight:bold; color:var(--ink); }
+        .program-details > summary::-webkit-details-marker { display:none; }
+        .program-details > summary::after { content:'›'; font-size:24px; font-weight:400; line-height:1; }
+        .program-details[open] > summary::after { transform:rotate(90deg); }
+        .program-details > summary:focus-visible { outline:2px solid var(--gold); outline-offset:4px; }
+        .program-details > .card-content { padding-top:0; }
+        .card > .event-soon { margin:12px 0 16px; }
+        /* Modális programrészletek */
+        .month-title { text-align:center; color:#fff; font-size:clamp(22px,5.5vw,28px); letter-spacing:.06em; }
+        .program-open { display:block; margin:14px auto 0; padding:12px 30px; border:1px solid var(--line); border-radius:24px; background:#26343d; color:#fff; font-size:15px; font-weight:700; letter-spacing:.08em; cursor:pointer; }
+        .program-open:hover { background:#35434a; }
+        .program-open:focus-visible,.program-close:focus-visible { outline:2px solid var(--gold); outline-offset:3px; }
+        .program-modal { position:fixed; inset:0; margin:auto; width:min(620px,calc(100% - 24px)); max-height:90vh; max-height:90dvh; padding:0; border:1px solid var(--line); border-radius:18px; background:var(--surface); color:var(--ink); overflow:auto; overscroll-behavior:contain; }
+        .program-modal::backdrop { background:rgba(0,0,0,.78); }
+        .program-modal > img { display:block; width:100%; height:auto; mask-image:linear-gradient(to bottom,#000 76%,transparent 100%); }
+        .program-modal > .card-content { padding:8px 20px 24px; }
+        .program-close { position:sticky; top:10px; float:right; margin:10px 10px -54px 0; z-index:2; width:42px; height:42px; border:1px solid var(--line); border-radius:50%; background:#12191f; color:white; font-size:24px; cursor:pointer; }
+        body:has(.program-modal[open]) { overflow:hidden; }
+
+        /* Teljes képernyős programrészletek */
+        .program-modal { margin:0; width:100%; max-width:none; height:100vh; height:100dvh; max-height:none; border:0; border-radius:0; }
+        .program-modal > img { display:block; width:100%; height:auto; max-height:none; mask-image:none; -webkit-mask-image:none; }
+        .program-modal > .card-content { max-width:760px; margin:0 auto; padding:16px 22px 32px; text-align:justify; }
+        .program-modal .program-close { position:sticky; top:12px; float:left; margin:12px 0 -54px 12px; background:rgba(18,25,31,.85); font-size:28px; line-height:1; }
+        .program-modal .event-soon { font-size:clamp(22px,6vw,30px); text-align:center; }
+        .program-modal .event-soon br { display:initial; }
+        .program-modal .card-title,.program-modal .card-title + .card-location { text-align:center !important; }
+        .program-modal .card-location { text-align:justify !important; }
+        .program-modal .cast-unavailable { border-top:1px solid var(--line); padding:17px 0; color:var(--muted); text-align:left; font-size:15px; }
+        .program-modal .cast-unavailable strong { display:block; color:var(--ink); margin-bottom:5px; }
+        /* Kért háttér és modális finomítások */
+        :root { --surface:#0b2238; }
+        body, .program-modal { background:radial-gradient(ellipse at top,#0d2844 0%,#091d30 48%,#04101c 100%); background-attachment:fixed; }
+        .program-modal .event-soon::before,
+        .program-modal .card-title + .card-location::before { content:none; display:none; }
+        .program-modal .cast-unavailable { position:relative; padding-right:32px; color:#8494a2; }
+        .program-modal .cast-unavailable strong { color:inherit; }
+        .program-modal .cast-unavailable::after { content:''; position:absolute; right:3px; top:50%; transform:translateY(-50%); width:17px; height:17px; border:1.5px solid currentColor; border-radius:50%; background:linear-gradient(currentColor,currentColor) center 3px/1.5px 5px no-repeat,linear-gradient(currentColor,currentColor) calc(50% + 2px) center/5px 1.5px no-repeat; }
+        /* Asztali modal: a kep a tartalmi elvalasztoval azonos szelessegu. */
+        @media (min-width:769px) {
+            .program-modal > img { width:calc(100% - 44px); max-width:716px; height:auto; margin:0 auto; }
+            .program-modal .program-close { margin-left:max(34px,calc((100% - 716px)/2 + 12px)); }
+        }
     </style>
+<style>
+/* Csak a programlista: a modal stilusai valtozatlanok. */
+.container .month-title, .container .card, .container > .small-red-link, .container .filter-box select { border-bottom:0; }
+.program-view { margin-top:8px; }
+.program-dots { display:flex; justify-content:center; gap:4px; margin:4px auto 0; }
+.program-dots[hidden] { display:none; }
+.program-dots button { width:30px; height:30px; border:0; background:transparent; cursor:pointer; display:grid; place-items:center; }
+.program-dots button::after { content:''; width:8px; height:8px; border-radius:50%; background:#718395; }
+.program-dots button[aria-current=true]::after { background:var(--gold); width:11px; height:11px; }
+.program-dots button:focus-visible { outline:2px solid var(--gold); }
+.container .slide-hidden { display:none !important; }
+.container .card > img { object-fit:contain; }
+@media (min-width:769px) {
+ body:has(.container.carousel-view):not(:has(.program-modal[open])) { padding:8px 20px; }
+ .container.carousel-view > h1 { font-size:clamp(20px,4vh,30px); margin:4px 0 8px; }
+ .container.carousel-view > .small-red-link { padding:5px 0; }
+ .container.carousel-view > .filter-box { margin:8px 0; }
+ .container.carousel-view > .filter-box select { padding:5px 20px 5px 0; }
+ .container.carousel-view .month-group { margin:0; }
+ .container.carousel-view .month-title { font-size:clamp(17px,3.5vh,24px); padding:5px 0; }
+ .container.carousel-view .card { margin:0; padding-bottom:6px; }
+ .container.carousel-view .card > img { width:100%; height:auto; max-height:max(80px,calc(100dvh - 260px)); object-fit:contain; }
+ .container.carousel-view .card > .program-open { margin:5px auto 0; padding:8px 24px; }
+}
+@media (max-width:768px) {
+ .container .card { max-width:420px; margin-left:auto; margin-right:auto; }
+ .container .card > img { width:100%; height:auto; }
+ .container.carousel-view .month-group { margin-bottom:8px; }
+ .container.carousel-view .card { margin-bottom:8px; padding-bottom:12px; }
+}
+
+/* Kép és visszanyíl: a tartalom belső szélességéhez igazítva. */
+.program-modal > img { width:calc(100% - 44px); max-width:716px; height:auto; margin:0 auto; }
+.program-modal .program-close { position:absolute; float:none; top:12px; left:max(34px,calc((100% - 716px)/2 + 12px)); margin:0; }
+.container > h1, .container.carousel-view > h1 { font-size:32px; }
+@media (min-width:769px) {
+ .container.carousel-view > h1 { margin:2px 0 5px; }
+ .container.carousel-view > .filter-box { margin:5px 0; }
+ .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 275px)); }
+ .container.carousel-view .program-dots { margin:0 auto; }
+ .container.carousel-view .program-dots button { height:24px; }
+}
+</style>
 </head>
 
 <body>
@@ -441,7 +567,7 @@
                     <div class="card-location" style="text-align: center;">A fiatal Sisi szabadságvágya kielégíthetetlen. Egy bálon anyja hírül adja, hogy idősebb lányát Ferenc Józsefhez szánják. A bejelentést Elisabeth szerencsétlen balesete szakítja meg. Az ájult lány és a Halál találkozása megváltoztatja mindkettőjük sorsát. A túlvilági lény képtelen arra, hogy magával vigye, de örökre eljegyzi magát a lánnyal. Az ifjú Ferenc József mentehetetlenül beleszeret a zabolátlan Sisibe, és anyja tiltása ellenére nőül veszi. Az asszony viszontagságokkal teli életében a boldogság ritkán látott vendég; magányát csak egyetlen barát enyhíti, akire mindig számíthat: a Halál, akit imádott fiának koporsója mellett arra kér, végre ragadja el életét, de hiába. Végül a gyilkos fegyver egy olasz anarchista kezébe kerül, hogy Elisabeth megnyugvásra lelhessen vágyott kedvese karjaiban.</div><br>
                     <br> <br>
                     
-                <a href="https://erkelszinhaz.hu/eloadas/elisabeth/" class="card-button">RÉSZLETEK</a> <a href="" class="no-ticket">SZEREPOSZTÁS</a> <br> <br>
+                <a href="https://erkelszinhaz.hu/eloadas/elisabeth/" class="card-button">RÉSZLETEK</a>  <br> <br>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -482,7 +608,7 @@
 A Touchstone Pictures „Apáca show” című, Joseph Howard által írt mozifilmje alapján.</div><br>
                     <br> <br>
                     
-                <a href="https://erkelszinhaz.hu/eloadas/apaca-show/" class="card-button">RÉSZLETEK</a> <a href="" class="no-ticket">SZEREPOSZTÁS</a> <br> <br>
+                <a href="https://erkelszinhaz.hu/eloadas/apaca-show/" class="card-button">RÉSZLETEK</a>  <br> <br>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -522,7 +648,7 @@ A Touchstone Pictures „Apáca show” című, Joseph Howard által írt mozifi
                     <div class="card-location" style="text-align: center;">A musical az Óz, a csodák csodája előzménytörténeteként a gonosznak hitt zöld boszorkány, Elphaba életét állítja a középpontba. A Wicked egészen különleges történetet mesél el egy váratlan, ám annál mélyebb barátságról két fiatal nő között: a gyönyörű és népszerű Glindáról és a félreértett, zöld bőrű Elphabáról.</div><br>
                     <br> <br>
                     
-                <a href="https://erkelszinhaz.hu/eloadas/wicked/" class="card-button">RÉSZLETEK</a> <a href="" class="no-ticket">SZEREPOSZTÁS</a> <br> <br>
+                <a href="https://erkelszinhaz.hu/eloadas/wicked/" class="card-button">RÉSZLETEK</a>  <br> <br>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -1062,7 +1188,7 @@ A látogatók ingyenes koncertek, családi programok, kiállítások, gasztronó
                     <div class="card-location" style="text-align: center;"></div>Ez az érzelmekkel teli, romantikus történet szerelemről, veszteségről és újrakezdésről mesél. Olyan pillanatokat idéz fel, amelyeket mindannyian ismerünk, mikor egy váratlan esemény új utakra tereli az embert, s amely egy életen keresztül kísér bennünket, hogy a végén igazi értelmet nyerjen a jelentősége. A magyar slágerekre épülő musicalben minden dal egy élethelyzetet, egy emléket, egy ismerős érzést szólít meg. A könnyed hangulatú történet, felidézi a 90-es évek nyári balatoni hangulatát, ahol a múlt és a jelen összefonódik, és ahol újra meg kell tanulni bízni, elengedni és szeretni. A több évtizedes slágerként ismert dalok hidat képeznek a generációk között, így fiataloknak és idősebbeknek is kiváló élményt nyújt. <br>
                     <br> <br>
                     
-                <a href="https://erkelszinhaz.hu/eloadas/hogyan-tudnek-elni-nelkuled/" class="card-button">RÉSZLETEK</a> <a href="https://drive.google.com/file/d/1l7ykAjuzWYA_zRVmC0cxuvHmNPbYHRkn/view?usp=sharing" class="card-button">SZEREPOSZTÁS</a> <br> <br>
+                <a href="https://erkelszinhaz.hu/eloadas/hogyan-tudnek-elni-nelkuled/" class="card-button">RÉSZLETEK</a>  <br> <br>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -1268,6 +1394,104 @@ document.addEventListener("DOMContentLoaded", function () {
     checkUpcomingPrograms();
     setInterval(checkUpcomingPrograms, 60000);
     document.getElementById("monthFilter").addEventListener("change", checkUpcomingPrograms);
+});
+</script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".card").forEach(function (card) {
+        const content = card.querySelector(":scope > .card-content");
+        if (!content) return;
+        const image = card.querySelector(":scope > img");
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "program-open";
+        button.textContent = "RÉSZLETEK";
+        button.setAttribute("aria-haspopup", "dialog");
+        const modal = document.createElement("dialog");
+        modal.className = "program-modal";
+        const title = content.querySelector(".card-title");
+        modal.setAttribute("aria-label", title ? title.textContent.trim() : "Program részletei");
+        const close = document.createElement("button");
+        close.type = "button";
+        close.className = "program-close";
+        close.textContent = "←";
+        close.setAttribute("aria-label", "Vissza a programokhoz");
+        modal.appendChild(close);
+        if (image) modal.appendChild(image.cloneNode(true));
+        card.insertBefore(button, content);
+        card.appendChild(modal);
+        modal.appendChild(content);
+        content.querySelectorAll("a.card-button, a.no-ticket").forEach(function (link) {
+            if (link.textContent.trim().toUpperCase() === "RÉSZLETEK") link.textContent = "RÉSZLETEK";
+        });
+        const cast = document.createElement("div");
+        cast.className = "cast-unavailable";
+        cast.innerHTML = "<strong>SZEREPOSZTÁS</strong>Még nem elérhető";
+        content.appendChild(cast);
+        button.addEventListener("click", function () { modal.showModal(); modal.scrollTop = 0; });
+        close.addEventListener("click", function () { modal.close(); });
+        modal.addEventListener("click", function (event) {
+            if (event.target !== modal) return;
+            const r = modal.getBoundingClientRect();
+            if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) modal.close();
+        });
+    });
+});
+</script>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+ const container=document.querySelector('.container');
+ const filter=document.getElementById('monthFilter');
+ const listOption=new Option("LISTANÉZET", "list");
+ filter.prepend(listOption);
+ const view={get value(){return filter.value=== "list" ? "list" : "carousel";}};
+ const dots=document.createElement('div'); dots.className='program-dots'; dots.setAttribute('aria-label','Programok lapozása');
+ const cards=Array.from(container.querySelectorAll('.card'));
+ const groups=Array.from(container.querySelectorAll('.month-group'));
+ let index=0, timer;
+ function eligible(card) {
+   if(card.style.display==='none') return false;
+   for(let p=card.parentElement;p && p!==container;p=p.parentElement) if(p.style.display==='none') return false;
+   return true;
+ }
+ function render() {
+   cards.forEach(c=>c.classList.remove('slide-hidden'));
+   groups.forEach(g=>g.classList.remove('slide-hidden'));
+   const carousel=view.value==='carousel'; container.classList.toggle('carousel-view',carousel);
+   const active=cards.filter(eligible); dots.replaceChildren(); dots.hidden=!carousel||active.length<2;
+   if(!carousel||!active.length) return;
+   index=(index+active.length)%active.length;
+   const chosen=active[index];
+   cards.forEach(c=>{if(c!==chosen)c.classList.add('slide-hidden');});
+   groups.forEach(g=>{if(!g.contains(chosen))g.classList.add('slide-hidden');});
+   chosen.after(dots);
+   active.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}. program`);b.setAttribute('aria-current',String(i===index));b.onclick=()=>{index=i;render();restart();};dots.appendChild(b);});
+ }
+ function restart(){clearInterval(timer);timer=setInterval(()=>{if(view.value!=='carousel'||document.querySelector('.program-modal[open]')||document.hidden)return;index++;render();},5000);}
+ filter.addEventListener('change',()=>{
+   if(filter.value==='list'){
+     groups.forEach(g=>{g.style.display=g.classList.contains('empty-month')?'none':'block';});
+     document.getElementById('noResults').style.display='none';
+   }
+   index=0;render();restart();
+ });
+ function followProgramHash(){
+   let id; try { id=decodeURIComponent(location.hash.slice(1)); } catch(e){ return; }
+   if(!id) return;
+   const target=cards.find(c=>c.id===id);
+   if(!target || target.style.display==='none') return;
+   filter.value='all';
+   filter.dispatchEvent(new Event('change'));
+   const active=cards.filter(eligible);
+   const targetIndex=active.indexOf(target);
+   if(targetIndex<0) return;
+   index=targetIndex; render(); restart();
+   const modal=target.querySelector('.program-modal');
+   if(modal && !modal.open) target.querySelector('.program-open').click();
+ }
+ render();restart();
+ followProgramHash();
+ window.addEventListener('hashchange',followProgramHash);
 });
 </script>
 </body>
