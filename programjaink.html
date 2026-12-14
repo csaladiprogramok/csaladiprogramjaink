@@ -497,8 +497,8 @@
 
 /* A főcím szélességéhez igazított két vezérlő. */
 .container > .program-header-actions { display:flex; justify-content:space-between; align-items:stretch; gap:6px; width:var(--program-title-width, 260px); max-width:100%; margin:0 auto; }
-.container > .program-header-actions > .small-red-link { display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-width:0; width:auto; margin:0; padding:6px 5px; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--gold); font:600 10px Arial,Helvetica,sans-serif; text-align:center; cursor:pointer; }
-.container > .program-header-actions > .small-red-link:hover, #programListToggle[aria-pressed=true] { color:var(--ink); background:rgba(255,255,255,.08); }
+.container > .program-header-actions > .small-red-link { display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-width:0; width:auto; margin:0; padding:6px 5px; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--gold); font:600 10px Arial,Helvetica,sans-serif; text-align:center; cursor:pointer; appearance:none; -webkit-appearance:none; text-decoration:none; box-sizing:border-box; }
+.container > .program-header-actions > .small-red-link:hover { color:var(--gold); background:rgba(255,255,255,.08); }
 
 /* Egységes programlista-méretek és időjelzők. */
 .container .program-dots button { width:42px; max-width:100%; position:relative; }
@@ -535,12 +535,12 @@
 }
 /* Kép alatti térköz és a modális dátum finom színátmenete. */
 .container .card > .program-open,
-.container.carousel-view .card > .program-open { margin-top:12px; }
+.container.carousel-view .card > .program-open { margin-top:24px; }
 .program-modal .event-soon { font-size:clamp(25px,6.5vw,34px); color:#fff; animation:modal-date-glow 3s ease-in-out infinite alternate; }
 @keyframes modal-date-glow { from { color:#fff; } to { color:#ddc58a; } }
 @media (prefers-reduced-motion:reduce) { .program-modal .event-soon { animation:none; color:#ddc58a; } }
-@media (min-width:769px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 307px)); } }
-@media (max-width:768px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 337px)); } }
+@media (min-width:769px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 319px)); } }
+@media (max-width:768px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 349px)); } }
 </style>
 </head>
 
@@ -968,7 +968,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const titleRange=document.createRange(); titleRange.selectNodeContents(title);
  function sizeHeaderActions(){container.style.setProperty('--program-title-width',titleRange.getBoundingClientRect().width+'px');}
  sizeHeaderActions(); window.addEventListener('resize',sizeHeaderActions);
- let listMode=false;
+ let listMode=true;
  const view={get value(){return listMode ? "list" : "carousel";}};
  const dots=document.createElement('div'); dots.className='program-dots'; dots.setAttribute('aria-label','Programok lapozása');
  const cards=Array.from(container.querySelectorAll('.card'));
@@ -1030,6 +1030,7 @@ document.addEventListener('DOMContentLoaded', function () {
    if(targetIndex<0) return;
    index=targetIndex; render(); restart();
  }
+ setListMode(true);
  render();restart();
  followProgramHash();
  window.addEventListener('hashchange',followProgramHash);

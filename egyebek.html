@@ -429,6 +429,35 @@
             .menu-ikon svg { width: 65%; height: 65%; }
             .segitseg-linkek a > span:last-child { line-height: 1.15; }
         }
+        /* Görgethető menü és ünnepi kalendárium */
+        body:not(.locked) { height: auto; min-height: 100dvh; overflow-y: auto; }
+        .tartalom h1 { margin-bottom: 48px; }
+        .oldal-keret { flex: 1 0 auto; }
+        .segitseg-linkek { grid-template-rows: none; grid-auto-rows: auto; row-gap: 36px; }
+        .segitseg-linkek a.kalendarium { grid-column: 1 / -1; }
+        .kalendarium .menu-ikon { background: linear-gradient(145deg, #204f80, #102b50); border-color: #4678a7; color: #d7edff; }
+        @media (max-width: 768px) {
+            .oldal-keret { flex: 1 0 auto; }
+            .segitseg-linkek { grid-template-rows: none; row-gap: 30px; }
+            .segitseg-linkek a { height: auto; container-type: normal; }
+            .menu-ikon { width: clamp(72px, calc((100dvh - 160px) / 4), 220px); max-width: 75vw; }
+        }
+    
+        /* Reszponziv, egyseges meretu ikonmenu. */
+        body:not(.locked) { height: auto; min-height: 100vh; min-height: 100dvh; overflow-y: auto; }
+        .tartalom h1 { margin: 12px 0 42px; }
+        .oldal-keret { flex: 0 0 auto; max-width: 860px; padding: 8px 24px 48px; }
+        .segitseg-linkek { grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: none; gap: 38px 20px; align-items: start; }
+        .segitseg-linkek a, .segitseg-linkek a.kalendarium { grid-column: span 2; height: auto; container-type: normal; gap: 12px; font-size: clamp(14px, 1.8vw, 19px); }
+        .segitseg-linkek a:nth-child(4) { grid-column: 2 / span 2; }
+        .menu-ikon { width: clamp(110px, 15vw, 160px); max-width: 100%; }
+        .menu-ikon svg { width: 55%; height: 55%; }
+        @media (max-width: 768px) {
+            .oldal-keret { max-width: 420px; padding: 8px 20px 40px; }
+            .segitseg-linkek { grid-template-columns: minmax(0, 1fr); gap: 32px; }
+            .segitseg-linkek a, .segitseg-linkek a.kalendarium, .segitseg-linkek a:nth-child(4) { grid-column: 1; font-size: 16px; gap: 10px; }
+            .menu-ikon { width: clamp(100px, 36vw, 150px); }
+        }
     </style>
 </head>
 
@@ -457,10 +486,16 @@
                 <span class="menu-ikon" style="color:#c4a4ff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12c2 0 3 2 4 7l.3 2c.4 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.4 1-4-2l.3-2C3 10 4 8 6 8Z M6 12v4m-2-2h4m8-1h.01m3 2h.01"/></svg></span>
                 <span>JÁTÉKAINK</span>
             </a>
+
+                        <a class="kalendarium" href="#">
+                <span class="menu-ikon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="4"/><path d="M14 5v8M34 5v8M5 18h38"/><path d="m24 21-7 9h4l-7 8h20l-7-8h4z" stroke="#a8d8ff"/><path d="M24 38v3"/><path d="M10 23v6m-3-3h6m25 5v6m-3-3h6"/><path d="m24 21 0-3" stroke="#ffe2a0"/><circle cx="24" cy="30" r="1" fill="#ffe2a0" stroke="none"/><circle cx="20" cy="35" r="1" fill="#ffe2a0" stroke="none"/><circle cx="28" cy="35" r="1" fill="#ffe2a0" stroke="none"/></svg></span>
+                <span>KALENDÁRIUM</span>
+            </a>
             <a href="kapcsolatfooldal.html">
                 <span class="menu-ikon" style="color:#81d6cb"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></span>
                 <span>KAPCSOLAT</span>
             </a>
+
 
         </div>
 
