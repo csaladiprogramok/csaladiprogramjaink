@@ -533,6 +533,14 @@
 @media (max-width:768px) {
  .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 330px)); }
 }
+/* Kép alatti térköz és a modális dátum finom színátmenete. */
+.container .card > .program-open,
+.container.carousel-view .card > .program-open { margin-top:12px; }
+.program-modal .event-soon { font-size:clamp(25px,6.5vw,34px); color:#fff; animation:modal-date-glow 3s ease-in-out infinite alternate; }
+@keyframes modal-date-glow { from { color:#fff; } to { color:#ddc58a; } }
+@media (prefers-reduced-motion:reduce) { .program-modal .event-soon { animation:none; color:#ddc58a; } }
+@media (min-width:769px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 307px)); } }
+@media (max-width:768px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 337px)); } }
 </style>
 </head>
 
