@@ -498,8 +498,8 @@
 }
 
 /* A főcím szélességéhez igazított két vezérlő. */
-.container > .program-header-actions { display:flex; justify-content:space-between; align-items:stretch; gap:6px; width:var(--program-title-width, 260px); max-width:100%; margin:0 auto; }
-.container > .program-header-actions > .small-red-link { display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-width:0; width:auto; margin:0; padding:6px 5px; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--gold); font:600 10px Arial,Helvetica,sans-serif; text-align:center; cursor:pointer; appearance:none; -webkit-appearance:none; text-decoration:none; box-sizing:border-box; }
+.container > .program-header-actions { display:flex; justify-content:space-between; align-items:stretch; gap:6px; width:max(var(--program-title-width, 260px), 270px); max-width:100%; margin:0 auto; }
+.container > .program-header-actions > .small-red-link { display:flex; align-items:center; justify-content:center; flex:1 1 auto; min-width:0; width:auto; margin:0; padding:6px 5px; border:1px solid var(--line); border-radius:20px; background:transparent; color:var(--gold); font:600 clamp(8px, 2.8vw, 10px) Arial,Helvetica,sans-serif; white-space:nowrap; text-align:center; cursor:pointer; appearance:none; -webkit-appearance:none; text-decoration:none; box-sizing:border-box; }
 .container > .program-header-actions > .small-red-link:hover { color:var(--gold); background:rgba(255,255,255,.08); }
 
 /* Egységes programlista-méretek és időjelzők. */
