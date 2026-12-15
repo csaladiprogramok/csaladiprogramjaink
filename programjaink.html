@@ -486,7 +486,9 @@
 /* Kép és visszanyíl: a tartalom belső szélességéhez igazítva. */
 .program-modal > img { width:calc(100% - 44px); max-width:716px; height:auto; margin:0 auto; }
 .program-modal .program-close { position:absolute; float:none; top:12px; left:max(34px,calc((100% - 716px)/2 + 12px)); margin:0; }
-.container > h1, .container.carousel-view > h1 { font-size:32px; }
+@media (max-width:768px) { .program-modal .program-close { left:12px; } }
+.close-btn { position:absolute; top:14px; right:16px; }
+.container > h1, .container.carousel-view > h1 { font-size:28px; }
 @media (min-width:769px) {
  .container.carousel-view > h1 { margin:2px 0 5px; }
  .container.carousel-view > .filter-box { margin:5px 0; }
@@ -536,11 +538,17 @@
 /* Kép alatti térköz és a modális dátum finom színátmenete. */
 .container .card > .program-open,
 .container.carousel-view .card > .program-open { margin-top:24px; }
-.program-modal .event-soon { font-size:clamp(25px,6.5vw,34px); color:#fff; animation:modal-date-glow 3s ease-in-out infinite alternate; }
+.program-modal .event-soon { font-size:clamp(25px,6.5vw,34px); color:#ddc58a; font-style:italic; animation:none; }
 @keyframes modal-date-glow { from { color:#fff; } to { color:#ddc58a; } }
 @media (prefers-reduced-motion:reduce) { .program-modal .event-soon { animation:none; color:#ddc58a; } }
 @media (min-width:769px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 319px)); } }
 @media (max-width:768px) { .container.carousel-view .card > img { max-height:max(40px,calc(100dvh - 349px)); } }
+/* Oldalról becsúszó programablak. */
+.program-modal[open] { animation:program-modal-slide-in .35s ease-out both; }
+@keyframes program-modal-slide-in { from { transform:translateX(100%); } to { transform:translateX(0); } }
+@media (prefers-reduced-motion:reduce) { .program-modal[open] { animation:none; } }
+@media (max-width:768px) { .program-modal > img { width:100%; max-width:none; margin:0; } }
+.container.carousel-view .program-dots { margin-bottom: 12px; }
 </style>
 </head>
 
@@ -625,7 +633,7 @@
                     <br> <br>
                     
                 <a href="https://erkelszinhaz.hu/eloadas/elisabeth/" class="card-button">RÉSZLETEK</a>  <br> <br>
-                <a class="card-button cast-link">SZEREPOSZTÁS</a>
+                <a href="https://drive.google.com/file/d/1ru9wlcdCM-m2wf3TMgGKFnvLbvNzEhgh/view?usp=sharing" class="card-button cast-link">SZEREPOSZTÁS</a>
                 <!------
                 <a href="jegyeink.html" class="card-button">MEGVÁSÁROLT JEGYEINK</a>
             ---->
@@ -968,7 +976,7 @@ document.addEventListener('DOMContentLoaded', function () {
  const titleRange=document.createRange(); titleRange.selectNodeContents(title);
  function sizeHeaderActions(){container.style.setProperty('--program-title-width',titleRange.getBoundingClientRect().width+'px');}
  sizeHeaderActions(); window.addEventListener('resize',sizeHeaderActions);
- let listMode=true;
+ let listMode=false;
  const view={get value(){return listMode ? "list" : "carousel";}};
  const dots=document.createElement('div'); dots.className='program-dots'; dots.setAttribute('aria-label','Programok lapozása');
  const cards=Array.from(container.querySelectorAll('.card'));
@@ -989,7 +997,7 @@ document.addEventListener('DOMContentLoaded', function () {
    const chosen=active[index];
    cards.forEach(c=>{if(c!==chosen)c.classList.add('slide-hidden');});
    groups.forEach(g=>{if(!g.contains(chosen))g.classList.add('slide-hidden');});
-   chosen.after(dots);
+   container.querySelector('.filter-box').after(dots);
    active.forEach((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',`${i+1}. program`);b.setAttribute('aria-current',String(i===index));b.onclick=()=>{index=i;render();restart();};dots.appendChild(b);});
  }
  let elapsed=0, lastTick=0;
@@ -1022,13 +1030,15 @@ document.addEventListener('DOMContentLoaded', function () {
    if(!id) return;
    const target=cards.find(c=>c.id===id);
    if(!target || target.style.display==='none') return;
-   setListMode(true);
+   setListMode(false);
    filter.value='all';
    filter.dispatchEvent(new Event('change'));
-   if(!eligible(target)) return;
-   requestAnimationFrame(()=>target.scrollIntoView({block:'start'}));
+   const targetIndex=cards.filter(eligible).indexOf(target);
+   if(targetIndex<0) return;
+   index=targetIndex; render(); restart();
+   requestAnimationFrame(()=>window.scrollTo(0,0));
  }
- setListMode(true);
+ setListMode(false);
  render();restart();
  followProgramHash();
  window.addEventListener('hashchange',followProgramHash);
